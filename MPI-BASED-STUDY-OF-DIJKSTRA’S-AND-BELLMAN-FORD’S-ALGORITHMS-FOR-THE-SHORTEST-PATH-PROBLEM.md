@@ -1,44 +1,20 @@
+_Hamilton Carrillo-Nuñez and Paulina Aguirre_
 
-ABSTRACT
-The aim of this project is to develop and implement a paral-
-lelization scheme, based on the Message-Passing-Interface
-(MPI), of two different algorithms to find the shortest path,
-given a source node, to all other nodes in a graph. The well-
-known Dijkstra’s [1] and Bellman-Ford’s [2, 3] algorithms
-are considered. Our findings suggest that the former re-
-quires more communication, leading the latter to a better
+_Lecture: Design of parallel and high computer performance_
+_Department of Computer Science, ETH, Zürich_
+
+**ABSTRACT**
+The aim of this project is to develop and implement a parallelization scheme, based on the Message-Passing-Interface (MPI), of two different algorithms to find the shortest path,given a source node, to all other nodes in a graph. The well- known Dijkstra’s [1] and Bellman-Ford’s [2, 3] algorithms are considered. Our findings suggest that the former requires more communication, leading the latter to a better
 scaling when the number of processors increases.
 
-1. INTRODUCTION
-Given an initial point A and a target point B, what is the
-shortest path (SP) between them? Human-beings will try
-an intuitive and heuristic approach in order to answer this
-questions. However, the SP problem is very general and
-can take many forms. For instance, in the case of a route
-map the SP can be represented as the shortest distance or the
-faster route. On daily basis, SP algorithms are widely used
-in many route map applications such as Google or Apple
-maps, or any software helping to choose a route uses some
-form of a SP algorithm.
-In this project, the classical Dijkstra’s [1] and the Bellman-
-Ford’s [2, 3] algorithms are considered. Dijkstra’s algorithm
-iteratively extracts one node from a min-priority queue and
-performs relaxations to this node’s neighbors. The algo-
-rithm requires many iterations, being more robust to any
-parallelization. The latter is not the case of Bellman-Ford
-which involves fewer iterations, making it highly paralleliz-
-able. Many attempts to develop parallel versions of Dijk-
-stra’s [4, 5] and Bellman-Ford’s [6, 7] algorithms can be
-found on the literature. In spite of their successful imple-
-mentation, there is room for improvement in terms of speed-
-up and scalability [6, 7].
-In order to understand the limitation in parallelization
-of the aforementioned algorithms, this paper is organized
-as follows. In section 2, the SP algorithms are introduced.
-In section 3, the graph generation is described, as well as
-its transformation to an adjacency matrix notation which
-is more convenient for the parallelization strategy adopted
-from Ref. [8]. The latter has been implemented using the
+**1. INTRODUCTION**
+Given an initial point A and a target point B, what is the shortest path (SP) between them? Human-beings will try
+an intuitive and heuristic approach in order to answer this questions. However, the SP problem is very general and can take many forms. For instance, in the case of a route map the SP can be represented as the shortest distance or the faster route. On daily basis, SP algorithms are widely used in many route map applications such as Google or Apple maps, or any software helping to choose a route uses some form of a SP algorithm.
+In this project, the classical Dijkstra’s [1] and the Bellman-Ford’s [2, 3] algorithms are considered. Dijkstra’s algorithm iteratively extracts one node from a min-priority queue and
+performs relaxations to this node’s neighbors. The algorithm requires many iterations, being more robust to any
+parallelization. The latter is not the case of Bellman-Ford which involves fewer iterations, making it highly parallelizable. Many attempts to develop parallel versions of Dijkstra’s [4, 5] and Bellman-Ford’s [6, 7] algorithms can be found on the literature. In spite of their successful implementation, there is room for improvement in terms of speed-up and scalability [6, 7].
+In order to understand the limitation in parallelization of the aforementioned algorithms, this paper is organized as follows. In section 2, the SP algorithms are introduced.
+In section 3, the graph generation is described, as well as its transformation to an adjacency matrix notation which is more convenient for the parallelization strategy adopted from Ref. [8]. The latter has been implemented using the MPI library and details are given in section 4. Benchmarking and discussion of our simulations are presented in section 5. Finally, conclusions are drawn in section 6.
 
 
 **References**
